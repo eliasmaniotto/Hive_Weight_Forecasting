@@ -1,0 +1,26 @@
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}p{0.17\textwidth}lXr@{}}
+\toprule
+Block & Type & Regressors & \# \\
+\midrule
+Signed hive dynamics & continuous & $\Delta w_{i,t}$, $\Delta w_{i,t-1}$, $\Delta w_{i,t-2}$, $\Delta w_{i,t-3}$, $\Delta w_{i,t-24}$, $y^{(4)}_{i,t-24}$, $W^{\mathrm{day}}_{i,t}$ & 7 \\
+& indicator & $I^{\mathrm{gain}}_{i,t}$, $I^{\mathrm{loss}}_{i,t}$ & 2 \\
+Absolute hive activity & continuous & $A^{4h}_{i,t}$, $A^{\mathrm{day}}_{i,t}$ & 2 \\
+& indicator & $I^{\mathrm{hi}}_{i,t}$, $I^{\mathrm{lo}}_{i,t}$ & 2 \\
+Time of day & continuous & $\sin\vartheta_t$, $\cos\vartheta_t$ (at the forecast origin) & 2 \\
+Location & static & $\mathrm{lat}_{i,t}$, $\mathrm{lon}_{i,t}$ & 2 \\
+\midrule
+\multicolumn{3}{@{}l}{Hive-only specification: 13 continuous, 4 indicators} & 17 \\
+\midrule
+Weather levels & continuous & $\overline T^{4h}_{i,t}$, $R^{4h}_{i,t}$, $S^{4h}_{i,t}$, $\overline D^{4h}_{i,t}$, $\Delta P^{4h}_{i,t}$ (aggregates over $\{t,\ldots,t-3\}$) & 5 \\
+Weather regimes & indicator & $I^{\mathrm{dry}}_{i,t}$, $I^{\mathrm{sol}}_{i,t}$, $I^{\mathrm{tmp}}_{i,t}$ & 3 \\
+\midrule
+\multicolumn{3}{@{}l}{Hive-plus-weather specification: 18 continuous, 7 indicators} & 25 \\
+\bottomrule
+\end{tabularx}
+\label{tab:tab_dimensions}
+\end{table}

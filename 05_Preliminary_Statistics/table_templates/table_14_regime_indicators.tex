@@ -1,0 +1,23 @@
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}lp{0.42\textwidth}X@{}}
+\toprule
+Symbol & Construction & Interpretation \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Panel A: hive-regime indicators, thresholds estimated per training window}} \\
+$I^{\mathrm{hi}}_{i,t}$ & $\mathbf{1}\{A^{4h}_{i,t}\geq q^{\mathrm{tr}}_{75}(A^{4h})\}$ & Unusually large recent weight movement. \\
+$I^{\mathrm{lo}}_{i,t}$ & $\mathbf{1}\{A^{4h}_{i,t}\leq q^{\mathrm{tr}}_{25}(A^{4h})\}$ & Unusually quiet recent period. \\
+$I^{\mathrm{gain}}_{i,t}$ & $\mathbf{1}\{W^{4h}_{i,t}\geq q^{\mathrm{tr}}_{75}(W^{4h})\}$ & Recent net accumulation of weight. \\
+$I^{\mathrm{loss}}_{i,t}$ & $\mathbf{1}\{W^{4h}_{i,t}\leq q^{\mathrm{tr}}_{25}(W^{4h})\}$ & Recent net loss of weight. \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Panel B: weather-regime indicators, thresholds fixed a priori}} \\
+$I^{\mathrm{dry}}_{i,t}$ & $\mathbf{1}\{R^{4h}_{i,t}\leq 0.1\}$ & Recent conditions with little or no rainfall. \\
+$I^{\mathrm{sol}}_{i,t}$ & $\mathbf{1}\{S^{4h}_{i,t}\geq 2200\}$ & Periods of relatively strong solar exposure. \\
+$I^{\mathrm{tmp}}_{i,t}$ & $\mathbf{1}\{18\leq\overline T^{4h}_{i,t}\leq30\}$ & Temperature range generally compatible with foraging. \\
+\bottomrule
+\end{tabularx}
+\label{tab:regime_indicators}
+\end{table}

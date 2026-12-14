@@ -1,0 +1,162 @@
+\section{Hyperparameters}
+\label{App:Hyperparameters}
+
+Hyperparameters are selected by minimizing validation RMSE. The selected
+configuration is subsequently re-estimated on the combined training and
+validation samples and evaluated once on the test sample. The same grids are
+used in every window and information set.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{0.32\textwidth}p{0.58\textwidth}@{}}
+\toprule
+\textbf{Setting} & \textbf{Value} \\
+\midrule
+Estimator & Ordinary least squares \\
+Input standardization & Yes \\
+Hyperparameter tuning & None \\
+\bottomrule
+\end{tabular}
+\label{tab:linear_hyperparameters}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{0.32\textwidth}p{0.58\textwidth}@{}}
+\toprule
+\textbf{Hyperparameter} & \textbf{Candidate values} \\
+\midrule
+Penalty strength, $\alpha$
+& $0.0001$, $0.0003$, $0.001$, $0.003$, $0.01$, $0.03$, $0.10$ \\
+Mixing parameter, $\rho$
+& $0.01$, $0.05$, $0.10$, $0.25$, $0.50$, $0.75$, $0.90$, $0.99$ \\
+Maximum iterations & $200{,}000$ \\
+Tolerance & $10^{-4}$ \\
+Input standardization & Yes \\
+\bottomrule
+\end{tabular}
+\label{tab:elastic_net_grid}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{0.32\textwidth}p{0.58\textwidth}@{}}
+\toprule
+\textbf{Hyperparameter} & \textbf{Candidate values} \\
+\midrule
+Number of trees & $400$, $600$, $800$ \\
+Maximum depth & $6$, $8$, $12$, $16$, $20$ \\
+Minimum leaf size & $1$, $2$, $5$, $10$ \\
+Minimum split size & $2$ \\
+Maximum feature share & $0.5$, $1.0$ \\
+Input standardization & No \\
+\bottomrule
+\end{tabular}
+\label{tab:rf_grid}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{0.32\textwidth}p{0.58\textwidth}@{}}
+\toprule
+\textbf{Hyperparameter} & \textbf{Candidate values} \\
+\midrule
+Maximum depth & $2$, $3$, $4$, $5$, $6$, $7$ \\
+Learning rate & $0.01$, $0.02$, $0.03$, $0.05$, $0.08$ \\
+Minimum child weight & $2$, $4$ \\
+$L_2$ penalty & $0.5$, $1$, $3$, $6$ \\
+Row subsampling & $0.85$ \\
+Column subsampling & $0.85$ \\
+$L_1$ penalty and gamma & $0$ \\
+Maximum boosting rounds & $1{,}200$ \\
+Early-stopping patience & $50$ rounds \\
+Tree method and objective & Histogram; squared-error regression \\
+\bottomrule
+\end{tabular}
+\label{tab:xgb_grid}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{0.32\textwidth}p{0.58\textwidth}@{}}
+\toprule
+\textbf{Hyperparameter} & \textbf{Candidate values} \\
+\midrule
+Hidden layers & $(64,32)$, $(96,48)$, $(128,64)$, $(128,64,32)$ \\
+Dropout & $0$, $0.05$, $0.15$, $0.25$ \\
+Learning rate & $0.00025$, $0.0005$, $0.001$, $0.002$ \\
+Weight decay & $0.001$ \\
+Maximum epochs & $200$ \\
+Early-stopping patience & $12$ epochs \\
+Batch size & $256$ on CPU; $512$ on GPU \\
+Activation and loss & ReLU; mean squared error \\
+Optimizer & AdamW \\
+Input and target standardization & Yes \\
+Batch normalization & No \\
+\bottomrule
+\end{tabular}
+\label{tab:fnn_hyperparameters}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{0.32\textwidth}p{0.58\textwidth}@{}}
+\toprule
+\textbf{Hyperparameter} & \textbf{Candidate values} \\
+\midrule
+Lookback & $25$ hours \\
+Hidden dimension & $32$, $64$, $96$, $128$ \\
+Recurrent layers & $1$, $2$ \\
+Recurrent dropout & $0.10$ for two-layer candidates; inactive for one layer \\
+Learning rate & $0.001$, $0.0005$ \\
+Weight decay & $0.001$ \\
+Maximum epochs & $150$ \\
+Early-stopping patience & $12$ epochs \\
+Batch size & $256$ on CPU; $64$ on GPU \\
+Optimizer and loss & AdamW; smooth-$L_1$ \\
+\bottomrule
+\end{tabular}
+\label{tab:lstm_hyperparameters}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{0.32\textwidth}p{0.58\textwidth}@{}}
+\toprule
+\textbf{Hyperparameter} & \textbf{Candidate values} \\
+\midrule
+Lookback & $25$ hours \\
+Model dimension & $16$, $32$, $64$, $128$ \\
+Attention heads & $2$, $4$ \\
+Encoder dropout & $0.05$, $0.15$ \\
+Encoder layers & $1$ \\
+Feed-forward dimension & Twice the model dimension \\
+Learning rate & $0.001$, $0.0005$ \\
+Weight decay & $0.001$ \\
+Maximum epochs & $120$ \\
+Early-stopping patience & $12$ epochs \\
+Batch size & $256$ on CPU; $64$ on GPU \\
+Optimizer and loss & AdamW; smooth-$L_1$ \\
+\bottomrule
+\end{tabular}
+\label{tab:transformer_hyperparameters}
+\end{table}
+
+Both sequential models standardize temporal inputs, static coordinates, and
+the target. They use attention pooling, the fixed static encoder
+$2\rightarrow8\rightarrow8$, and a 32-unit regression head with dropout 0.10.
+All neural-network models use gradient clipping at one and random seed 42.

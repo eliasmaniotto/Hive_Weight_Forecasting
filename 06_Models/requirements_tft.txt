@@ -1,0 +1,2 @@
+# Install in the Python environment used by Spyder, without upgrading CUDA torch.
+pytorch-forecasting==1.5.0

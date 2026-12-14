@@ -1,0 +1,125 @@
+{
+  "comparison": "H+W versus H+W plus realized future weather",
+  "target": "y_delta_w_sum_h4_central_9_15_until19",
+  "join_keys": [
+    "hive_id",
+    "ts_hour"
+  ],
+  "future_features": [
+    "oracle_temp_c_mean_next4h",
+    "oracle_rain_mm_sum_next4h",
+    "oracle_solar_wm2_sum_next4h",
+    "oracle_dewpoint_c_mean_next4h",
+    "oracle_pressure_change_next4h"
+  ],
+  "XGB": {
+    "baseline_features": [
+      "delta_w",
+      "delta_w_l1",
+      "delta_w_l2",
+      "delta_w_l3",
+      "delta_w_l24",
+      "target_same_hour_l1d",
+      "recent_abs_delta_sum_4h",
+      "day_delta_sum_since_7",
+      "day_abs_delta_sum_since_7",
+      "hour_sin",
+      "hour_cos",
+      "latitude",
+      "longitude",
+      "rolling_high_recent_activity_regime",
+      "rolling_low_recent_activity_regime",
+      "recent_net_gain_regime",
+      "recent_net_loss_regime",
+      "temp_c_mean_4h",
+      "rain_mm_sum_4h",
+      "solar_wm2_sum_4h",
+      "dewpoint_c_mean_4h",
+      "pressure_change_4h",
+      "weather_dry_regime",
+      "weather_solar_good_range_regime",
+      "weather_temp_good_range_regime"
+    ],
+    "oracle_features": [
+      "delta_w",
+      "delta_w_l1",
+      "delta_w_l2",
+      "delta_w_l3",
+      "delta_w_l24",
+      "target_same_hour_l1d",
+      "recent_abs_delta_sum_4h",
+      "day_delta_sum_since_7",
+      "day_abs_delta_sum_since_7",
+      "hour_sin",
+      "hour_cos",
+      "latitude",
+      "longitude",
+      "rolling_high_recent_activity_regime",
+      "rolling_low_recent_activity_regime",
+      "recent_net_gain_regime",
+      "recent_net_loss_regime",
+      "temp_c_mean_4h",
+      "rain_mm_sum_4h",
+      "solar_wm2_sum_4h",
+      "dewpoint_c_mean_4h",
+      "pressure_change_4h",
+      "weather_dry_regime",
+      "weather_solar_good_range_regime",
+      "weather_temp_good_range_regime",
+      "oracle_temp_c_mean_next4h",
+      "oracle_rain_mm_sum_next4h",
+      "oracle_solar_wm2_sum_next4h",
+      "oracle_dewpoint_c_mean_next4h",
+      "oracle_pressure_change_next4h"
+    ]
+  },
+  "TE": {
+    "historical_channels": [
+      "delta_w",
+      "abs_delta_w",
+      "hour_sin",
+      "hour_cos",
+      "temp_c",
+      "rain_mm",
+      "solar_wm2",
+      "dewpoint_c",
+      "surface_pressure_hpa"
+    ],
+    "sequence_length": 25,
+    "static_features": [
+      "latitude",
+      "longitude"
+    ],
+    "planned_future_input": "Five separate horizon summaries concatenated at the regression head"
+  },
+  "TFT": {
+    "historical_channels": [
+      "delta_w",
+      "abs_delta_w",
+      "hour_sin",
+      "hour_cos",
+      "temp_c",
+      "rain_mm",
+      "solar_wm2",
+      "dewpoint_c",
+      "surface_pressure_hpa"
+    ],
+    "sequence_length": 25,
+    "static_features": [
+      "latitude",
+      "longitude"
+    ],
+    "decoder_length": 1,
+    "planned_decoder_inputs": [
+      "hour_sin_at_t_plus_4",
+      "hour_cos_at_t_plus_4",
+      "oracle_temp_c_mean_next4h",
+      "oracle_rain_mm_sum_next4h",
+      "oracle_solar_wm2_sum_next4h",
+      "oracle_dewpoint_c_mean_next4h",
+      "oracle_pressure_change_next4h"
+    ]
+  },
+  "scaling": "None here. Fit preprocessing on the training data during model estimation.",
+  "training_status": "Dataset only; separate TE/TFT oracle adapters and training runners still required."
+}

@@ -1,0 +1,21 @@
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}llXr@{}}
+\toprule
+Group & Type & Channels & \# \\
+\midrule
+Hive dynamics & temporal & $\Delta w_{i,\tau}$, $|\Delta w_{i,\tau}|$ & 2 \\
+Time of day & temporal & $\sin\vartheta_\tau$, $\cos\vartheta_\tau$ (at every step) & 2 \\
+Location & static & $\mathrm{lat}_{i,t}$, $\mathrm{lon}_{i,t}$ & 2 \\
+\midrule
+\multicolumn{3}{@{}l}{Hive-only specification: $p^{\mathrm{seq}}_{\mathit{H}}=4$ temporal, 2 static} & 4 \\
+\midrule
+Weather & temporal & $T_{i,\tau}$, $R_{i,\tau}$, $S_{i,\tau}$, $D_{i,\tau}$, $P_{i,\tau}$ (hourly, not aggregated) & 5 \\
+\midrule
+\multicolumn{3}{@{}l}{Hive-plus-weather specification: $p^{\mathrm{seq}}_{\mathit{HW}}=9$ temporal, 2 static} & 9 \\
+\bottomrule
+\end{tabularx}
+\label{tab:seq_dimensions}
+\end{table}

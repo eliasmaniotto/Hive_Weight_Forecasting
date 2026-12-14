@@ -1,0 +1,18 @@
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}llXllX@{}}
+\toprule
+Symbol & ERA5 code & Variable & Temporal type & Raw unit & Transformation \\
+\midrule
+$T$ & \texttt{t2m} & Air temperature at 2 m & Instantaneous & K & Converted to degrees Celsius. \\
+$R$ & \texttt{tp} & Total precipitation & Accumulated & m & Converted to hourly millimetres. \\
+$S$ & \texttt{ssrd} & Surface solar radiation downwards & Accumulated & J/m$^2$ & Divided by 3,600 to obtain W/m$^2$. \\
+$D$ & \texttt{d2m} & Dew-point temperature at 2 m & Instantaneous & K & Converted to degrees Celsius. \\
+$P$ & \texttt{sp} & Surface pressure & Instantaneous & Pa & Converted to hPa. \\
+\bottomrule
+\end{tabularx}
+\label{tab:era5_variables}
+\end{table}

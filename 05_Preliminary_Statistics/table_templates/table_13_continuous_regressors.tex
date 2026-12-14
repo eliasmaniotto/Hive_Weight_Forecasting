@@ -1,0 +1,43 @@
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}p{0.13\textwidth}p{0.31\textwidth}p{0.50\textwidth}@{}}
+\toprule
+Symbol & Construction & Interpretation \\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\tablename~\thetable\ (continued)} \\
+\toprule
+Symbol & Construction & Interpretation \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r@{}}{Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{3}{@{}l}{\textit{Panel A: hive-core regressors}} \\
+$\Delta w_{i,t}$ & --- & Current hourly hive-weight change. \\
+$\Delta w_{i,t-1}$ & --- & One-hour lag. \\
+$\Delta w_{i,t-2}$ & --- & Two-hour lag. \\
+$\Delta w_{i,t-3}$ & --- & Three-hour lag. \\
+$\Delta w_{i,t-24}$ & --- & Same-hour change on the previous day. \\
+$y^{(4)}_{i,t-24}$ & $\sum_{j=1}^{4}\Delta w_{i,t-24+j}$ & Realized target at the same origin hour one day earlier; fully observed at $t$. \\
+$A^{4h}_{i,t}$ & $\sum_{j=0}^{3}|\Delta w_{i,t-j}|$ & Total absolute weight movement over the current and previous three hours. \\
+$W^{\mathrm{day}}_{i,t}$ & $\displaystyle\sum_{\substack{\tau:\,\mathrm{date}(\tau)=\mathrm{date}(t)\\7\leq h(\tau)\leq h(t)}}\Delta w_{i,\tau}$ & Net same-day change accumulated from 07:00 to the forecast origin. \\
+$A^{\mathrm{day}}_{i,t}$ & $\displaystyle\sum_{\substack{\tau:\,\mathrm{date}(\tau)=\mathrm{date}(t)\\7\leq h(\tau)\leq h(t)}}|\Delta w_{i,\tau}|$ & Total absolute same-day movement from 07:00 to the forecast origin. \\
+$\sin\vartheta_t$ & $\sin(2\pi h(t)/24)$ & Cyclical control for the time of day. \\
+$\cos\vartheta_t$ & $\cos(2\pi h(t)/24)$ & Cyclical control for the time of day. \\
+$\mathrm{lat}_{i,t}$ & --- & Most recently observed valid latitude available for hive $i$ at forecast origin $t$. \\
+$\mathrm{lon}_{i,t}$ & --- & Most recently observed valid longitude available for hive $i$ at forecast origin $t$. \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Panel B: weather-core regressors, window $\{t,t-1,t-2,t-3\}$}} \\
+$\overline T^{4h}_{i,t}$ & $\frac{1}{4}\sum_{j=0}^{3}T_{i,t-j}$ & Recent thermal conditions faced by the colony. \\
+$R^{4h}_{i,t}$ & $\sum_{j=0}^{3}R_{i,t-j}$ & Recent rainfall, which may restrict flight and foraging. \\
+$S^{4h}_{i,t}$ & $\sum_{j=0}^{3}S_{i,t-j}$ & Recent solar exposure and daylight-related foraging opportunity. \\
+$\overline D^{4h}_{i,t}$ & $\frac{1}{4}\sum_{j=0}^{3}D_{i,t-j}$ & Atmospheric moisture conditions. \\
+$\Delta P^{4h}_{i,t}$ & $P_{i,t}-P_{i,t-3}$ & Short-term change in atmospheric conditions. \\
+\label{tab:continuous_regressors}
+\end{longtable}
+\endgroup

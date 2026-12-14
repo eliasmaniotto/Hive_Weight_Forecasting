@@ -1,0 +1,28 @@
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+Symbol & Type & Construction and interpretation \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Panel A: hive temporal channels (hive-only and hive-plus-weather)}} \\
+$\Delta w_{i,\tau}$ & Temporal & Hourly hive-weight change at each of the 25 sequence steps. \\
+$|\Delta w_{i,\tau}|$ & Temporal & Absolute hourly hive-weight change; measures activity irrespective of sign. \\
+$\sin\vartheta_\tau$ & Temporal & $\sin(2\pi h(\tau)/24)$, evaluated at each step rather than at the origin only. \\
+$\cos\vartheta_\tau$ & Temporal & $\cos(2\pi h(\tau)/24)$, evaluated at each step rather than at the origin only. \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Panel B: weather temporal channels (hive-plus-weather only)}} \\
+$T_{i,\tau}$ & Temporal & Hourly air temperature at each sequence step. \\
+$R_{i,\tau}$ & Temporal & Hourly precipitation at each sequence step. \\
+$S_{i,\tau}$ & Temporal & Hourly solar radiation at each sequence step. \\
+$D_{i,\tau}$ & Temporal & Hourly dew-point temperature at each sequence step. \\
+$P_{i,\tau}$ & Temporal & Hourly surface pressure at each sequence step. \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Panel C: static spatial controls}} \\
+$\mathrm{lat}_{i,t}$ & Static & Most recently observed valid latitude available at forecast origin $t$. \\
+$\mathrm{lon}_{i,t}$ & Static & Most recently observed valid longitude available at forecast origin $t$. \\
+\bottomrule
+\end{tabularx}
+\label{tab:sequential_variables}
+\end{table}
