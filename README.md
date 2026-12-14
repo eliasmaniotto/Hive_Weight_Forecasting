@@ -1,6 +1,6 @@
 # Code of the paper
 
-**Tabular and Sequential Models for Short-Term Forecasting of Hive Weight Change**
+**Forecasting Honey Production from Hive Weight: Model Choice and the Value of Weather**
 
 Authors: Alessio Brini, Elia Smaniotto
 
